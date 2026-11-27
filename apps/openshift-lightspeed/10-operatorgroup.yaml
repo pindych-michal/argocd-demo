@@ -1,0 +1,12 @@
+# W namespace może istnieć tylko JEDNA OperatorGroup. Jeśli operator był wcześniej
+# instalowany ręcznie z konsoli, usuń starą OG (albo nadaj tej tę samą nazwę) - patrz README.md.
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: openshift-lightspeed
+  namespace: openshift-lightspeed
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  targetNamespaces:
+    - openshift-lightspeed
