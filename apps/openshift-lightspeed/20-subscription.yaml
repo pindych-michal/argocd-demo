@@ -1,0 +1,16 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: lightspeed-operator
+  namespace: openshift-lightspeed
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  name: lightspeed-operator
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  # Kanał sprawdzisz przez:
+  #   oc get packagemanifest lightspeed-operator -n openshift-marketplace \
+  #     -o jsonpath='{range .status.channels[*]}{.name}{"\t"}{.currentCSV}{"\n"}{end}'
+  channel: stable
+  installPlanApproval: Automatic
