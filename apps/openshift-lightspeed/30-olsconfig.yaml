@@ -1,0 +1,41 @@
+# OLSConfig jest cluster-scoped i MUSI nazywać się "cluster". Jego utworzenie uruchamia
+# lightspeed-app-server, postgres, rhokp (dokumentacja/RAG), serwer MCP i plugin konsoli.
+#
+# Klucz API NIE jest w repo (repo jest publiczne). Secret "openai-api-key" z polem
+# "apitoken" tworzysz ręcznie w namespace openshift-lightspeed - patrz README.md.
+# Dopóki Secreta nie ma, operator zgłasza błąd i czeka; po jego dodaniu rusza sam.
+apiVersion: ols.openshift.io/v1alpha1
+kind: OLSConfig
+metadata:
+  name: cluster
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  llm:
+    providers:
+      - name: openai
+        type: openai
+        url: https://api.openai.com/v1
+        credentialsSecretRef:
+          name: openai-api-key
+        models:
+          - name: gpt-6-luna
+          # Kolejne modele do porównań dopisz tutaj, np.:
+          # - name: gpt-6.1-terra
+  ols:
+    defaultProvider: openai
+    defaultModel: gpt-6-luna
+    # Nie wysyłaj transkryptów rozmów ani feedbacku do Red Hat.
+    userDataCollection:
+      feedbackDisabled: true
+      transcriptsDisabled: true
+
+    # --- Tylko dla klastra za proxy z inspekcją TLS -------------------------------
+    # proxyURL można pominąć: serwis użyje wtedy proxy klastrowego (proxy/cluster).
+    # ConfigMap z CA proxy (jeden certyfikat na klucz) tworzysz w openshift-lightspeed.
+    #
+    # additionalCAConfigMapRef:
+    #   name: proxy-ca
+    # proxyConfig:
+    #   proxyURL: http://<proxy-host>:3128
