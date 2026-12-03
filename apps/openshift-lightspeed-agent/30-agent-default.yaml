@@ -1,0 +1,21 @@
+# Agent = provider + konkretny model + limity. Agent o nazwie "default" jest WYMAGANY:
+# używa go każdy krok workflow, który nie wskazuje innego agenta.
+apiVersion: agentic.openshift.io/v1alpha1
+kind: Agent
+metadata:
+  name: default
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  llmProvider:
+    name: anthropic
+  # ID modelu z konsoli Anthropic. Do porównań: claude-opus-5-5 (mocniejszy), claude-haiku-5-5 (tańszy).
+  model: claude-sonnet-5-5
+  # Maks. liczba wywołań narzędzi w jednym kroku (1-500) - chroni przed zapętleniem.
+  maxTurns: 200
+  timeouts:
+    analysisSeconds: 600
+    executionSeconds: 600
+    verificationSeconds: 1800
+    escalationSeconds: 600
