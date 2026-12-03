@@ -1,0 +1,33 @@
+# Autonomiczne agenty Lightspeed (Technology Preview, wymaga OpenShift 5.0).
+# Namespace, Subskrypcję i operatora instaluje aplikacja openshift-lightspeed - tu tylko konfiguracja agenta.
+# Na OCP 4.x CRD agentic.openshift.io nie istnieją i ta aplikacja nie zsynchronizuje się.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openshift-lightspeed-agent
+  namespace: openshift-gitops
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/pindych-michal/argocd-demo.git
+    targetRevision: main
+    path: apps/openshift-lightspeed-agent
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      # prune: false -> spójnie z pozostałymi aplikacjami; Secret z kluczem tworzony ręcznie, poza repo
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ApplyOutOfSyncOnly=true
+    retry:
+      # LLMProvider/Agent/ApprovalPolicy udadzą się dopiero, gdy operator zarejestruje CRD - stąd długi retry
+      limit: 30
+      backoff:
+        duration: 15s
+        factor: 2
+        maxDuration: 5m
