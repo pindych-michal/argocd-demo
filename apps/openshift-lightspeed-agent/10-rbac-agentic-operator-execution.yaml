@@ -1,0 +1,35 @@
+# Uprawnienia dla etapu Execution (wprowadzanie zmian na klastrze).
+# Operator agentic tworzy per-run Role dla sandboxa, więc sam musi mieć te uprawnienia
+# (Kubernetes blokuje nadawanie uprawnień, których się nie posiada).
+#
+# Ta rola obejmuje core, apps, batch i networking.k8s.io - wystarcza do typowych napraw
+# (zmiana limitów, skalowanie, restart Deploymentu). Jeśli run padnie na Execution z "forbidden"
+# dla innej grupy API (np. route.openshift.io, monitoring.coreos.com), dopisz ją do apiGroups.
+#
+# Red Hat dla Tech Preview podaje cluster-admin jako jedyną w pełni pewną opcję - TYLKO LAB:
+#   zamień roleRef.name poniżej na: cluster-admin
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agentic-operator-escalation
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+rules:
+  - apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: agentic-operator-escalation-binding
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: agentic-operator-escalation
+subjects:
+  - kind: ServiceAccount
+    name: lightspeed-agentic-operator-controller-manager
+    namespace: openshift-lightspeed
