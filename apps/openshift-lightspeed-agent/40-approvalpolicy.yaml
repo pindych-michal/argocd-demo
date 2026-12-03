@@ -1,0 +1,24 @@
+# Które etapy AgenticRun idą automatycznie, a które czekają na kliknięcie "Approve".
+# Bez tej polityki KAŻDY etap czeka na ręczne zatwierdzenie.
+# Tu: analiza/weryfikacja/eskalacja automatycznie, zmiany na klastrze (Execution) zawsze ręcznie.
+#
+# Uwaga: zmiana przełączników w konsoli (Agentic Runs -> Configuration) zostanie cofnięta
+# przez selfHeal Argo - zmieniaj tę politykę w Gicie.
+apiVersion: agentic.openshift.io/v1alpha1
+kind: ApprovalPolicy
+metadata:
+  name: cluster
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  maxConcurrentRuns: 5
+  stages:
+    - name: Analysis
+      approval: Automatic
+    - name: Execution
+      approval: Manual
+    - name: Verification
+      approval: Automatic
+    - name: Escalation
+      approval: Automatic
