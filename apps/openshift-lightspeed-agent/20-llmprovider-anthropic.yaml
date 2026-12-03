@@ -1,0 +1,21 @@
+# Połączenie z Anthropic API dla autonomicznych agentów (cluster-scoped).
+# To NIE jest provider z OLSConfig (asystent) - agent ma własną konfigurację w agentic.openshift.io.
+#
+# Klucz API NIE jest w repo (repo jest publiczne). Secret "anthropic-api-key" z polem
+# "ANTHROPIC_API_KEY" tworzysz ręcznie w namespace openshift-lightspeed - patrz update-secret.txt.
+#
+# CRD dostarcza operator Lightspeed (aplikacja openshift-lightspeed) - stąd SkipDryRunOnMissingResource.
+apiVersion: agentic.openshift.io/v1alpha1
+kind: LLMProvider
+metadata:
+  name: anthropic
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  type: Anthropic
+  anthropic:
+    credentialsSecret:
+      name: anthropic-api-key
+    # Domyślnie api.anthropic.com. Nadpisz tylko dla własnego proxy / bramki API:
+    # url: https://<twoj-endpoint>
