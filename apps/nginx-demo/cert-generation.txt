@@ -5,3 +5,17 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
 
 
   openssl x509 -in tls.crt -noout -subject -ext subjectAltName -dates
+
+
+
+----------------------------------------------------------------------------------------------------------------
+
+openssl req -x509 -newkey rsa:2048 -nodes -days 365   -keyout tls.key -out tls.crt   -subj "/CN=*.apps.m1.local.net"   -addext "subjectAltName=DNS:*.apps.m1.local.net"
+
+oc new-project web-t1
+oc new-app --image=nginx
+oc create serviceaccount nginx-sa
+oc adm policy add-scc-to-user anyuid -z nginx-sa
+oc set serviceaccount deployment.apps/nginx nginx-sa
+
+oc create route edge nginx-route --service=nginx --cert=tls.crt --key=tls.key --hostname=web.apps.m1.local.net --insecure-policy=Redirect
