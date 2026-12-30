@@ -58,3 +58,5 @@ oc new-app --list
 oc logs                  //pod related  
 oc describe              //infra related 
 oc get pod podname -o yaml   // pod itself 
+oc get pods --show-labels
+oc get all --selector app=mymariadb
