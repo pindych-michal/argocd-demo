@@ -41,7 +41,7 @@ oc get routes.route.openshift.io -n openshift-console
 ### jak sprawdzić dostępne obrazy na openshficie ? 
 
 oc get imagestream -A
-
+oc new-app --list
 
 
 
