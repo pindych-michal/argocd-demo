@@ -25,6 +25,8 @@ Red Hat OpenShift Administration : Red Hat EX280
 
 
 
+
+
 ### doste do konsoli 
 
 oc completion -h  
@@ -38,10 +40,16 @@ oc get routes.route.openshift.io -n openshift-console
 
 
 
+
+
 ### jak sprawdzić dostępne obrazy na openshficie ? 
 
 oc get imagestream -A
 oc new-app --list
+
+
+
+
 
 
 
@@ -54,9 +62,23 @@ oc new-app --list
 
 
 
+
 ###  Monitorowanie 
 oc logs                  //pod related  
 oc describe              //infra related 
 oc get pod podname -o yaml   // pod itself 
 oc get pods --show-labels
 oc get all --selector app=mymariadb
+
+
+
+
+
+### APis 
+
+oc api-resources 
+oc api-version
+oc explain [--recursive]
+
+
+ 
