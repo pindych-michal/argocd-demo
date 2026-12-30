@@ -101,12 +101,12 @@ spec:
     image: nginx
     volumeMounts:
     - name: conf
-      mountPath: /etc/nginx/conf.d
+      mountPath: /etc/nginx/conf.d   // gdzie to montujesz 
   volumes:
   - name: conf
     configMap:
       name: nginx-cm
       items:
       - key: nginx-custom-config.conf
-        path: default.conf
+        path: default.conf   // path - czyli nazwa pliku ? 
  ```
