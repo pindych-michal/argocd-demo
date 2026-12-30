@@ -1,1 +1,35 @@
 
+-------------------------------------------------------------------------------------------------
+
+
+
+-------------------------------------------------------------------------------------------------
+
+
+
+
+
+-------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------- 
+Red Hat OpenShift Administration : Red Hat EX280
+
+### doste do konsoli 
+
+oc login -u kubedamin -p pass https://api.domain.anme:6443
+oc whoami --show-console                                    // pokazuje route do consoli 
+oc get routes.route.openshift.io -A                         // pokazuje wszyskie routy 
+oc get routes.route.openshift.io -n openshift-console
+
+
+
+### jak sprawdzić dostępne obrazy na openshficie ? 
